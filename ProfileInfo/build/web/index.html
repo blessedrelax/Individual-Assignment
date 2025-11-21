@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #D7BDE2 0%, #F8C8DC 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts and stars */
+        .decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .heart {
+            color: #FF69B4;
+            font-size: 24px;
+            animation: float 15s infinite linear;
+        }
+
+        .star {
+            color: #FFD700;
+            font-size: 20px;
+            animation: float 12s infinite linear reverse;
+        }
+
+        .circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #9B59B6;
+            animation: float 18s infinite linear;
+        }
+
+        .decoration:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .decoration:nth-child(2) { top: 25%; right: 8%; animation-delay: 2s; }
+        .decoration:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 4s; }
+        .decoration:nth-child(4) { top: 15%; right: 15%; animation-delay: 6s; }
+        .decoration:nth-child(5) { bottom: 30%; right: 10%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(155, 89, 182, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid #FFE4EC;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #9B59B6, #F8C8DC);
+            border-radius: 2px;
+        }
+
+        h1 {
+            color: #4A235A;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #9B59B6;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4A235A;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label i {
+            color: #9B59B6;
+            width: 20px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #D7BDE2;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.8);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #9B59B6;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.2);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .hint-text {
+            font-size: 0.85em;
+            color: #9B59B6;
+            margin-top: 5px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding-left: 5px;
+        }
+
+        .hint-text i {
+            font-size: 0.9em;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9B59B6, #8E44AD);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(155, 89, 182, 0.5);
+            background: linear-gradient(135deg, #8E44AD, #9B59B6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .required {
+            color: #E74C3C;
+        }
+
+        /* Container floating animation */
+        @keyframes containerFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .container {
+            animation: containerFloat 8s ease-in-out infinite;
+        }
+
+        /* Cute corner decorations */
+        .corner-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            z-index: 2;
+        }
+
+        .corner-top-left {
+            top: -5px;
+            left: -5px;
+            border-top: 3px solid #9B59B6;
+            border-left: 3px solid #9B59B6;
+            border-top-left-radius: 15px;
+        }
+
+        .corner-top-right {
+            top: -5px;
+            right: -5px;
+            border-top: 3px solid #9B59B6;
+            border-right: 3px solid #9B59B6;
+            border-top-right-radius: 15px;
+        }
+
+        .corner-bottom-left {
+            bottom: -5px;
+            left: -5px;
+            border-bottom: 3px solid #9B59B6;
+            border-left: 3px solid #9B59B6;
+            border-bottom-left-radius: 15px;
+        }
+
+        .corner-bottom-right {
+            bottom: -5px;
+            right: -5px;
+            border-bottom: 3px solid #9B59B6;
+            border-right: 3px solid #9B59B6;
+            border-bottom-right-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Decorations -->
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+    <div class="decoration circle"></div>
+    <div class="decoration heart"><i class="fas fa-heart"></i></div>
+    <div class="decoration star"><i class="fas fa-star"></i></div>
+
+    <div class="container">
+        <!-- Corner Decorations -->
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="header">
+            <h1>Profile Information Collection</h1>
+            <div class="subtitle">Insert your personal profile information!</div>
+        </div>
+
+        <form action="ProfileServlet" method="POST">
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-user"></i>
+                    Full Name <span class="required">*</span>
+                </label>
+                <input type="text" id="name" name="name" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">
+                    <i class="fas fa-id-card"></i>
+                    Student ID <span class="required">*</span>
+                </label>
+                <input type="text" id="studentId" name="studentId" required placeholder="Your student ID">
+            </div>
+
+            <div class="form-group">
+                <label for="program">
+                    <i class="fas fa-graduation-cap"></i>
+                    Program <span class="required">*</span>
+                </label>
+                <input type="text" id="program" name="program" placeholder="e.g., Computer Science, Information System Engineering, etc." required>
+                <div class="hint-text">
+                    <i class="fas fa-lightbulb"></i>
+                    Enter your academic program or course code of study
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email <span class="required">*</span>
+                </label>
+                <input type="email" id="email" name="email" required placeholder="Your email address">
+            </div>
+
+            <div class="form-group">
+                <label for="hobbies">
+                    <i class="fas fa-heart"></i>
+                    Hobbies
+                </label>
+                <input type="text" id="hobbies" name="hobbies" placeholder="e.g., Reading, Gaming, Sports, Music, etc.">
+                <div class="hint-text">
+                    <i class="fas fa-lightbulb"></i>
+                    List your hobbies separated by commas
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="introduction">
+                    <i class="fas fa-comment"></i>
+                    Self Introduction <span class="required">*</span>
+                </label>
+                <textarea id="introduction" name="introduction" placeholder="Tell us about yourself..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Submit Profile
+            </button>
+        </form>
+    </div>
+</body>
+</html>
